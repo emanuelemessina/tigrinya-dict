@@ -83,6 +83,15 @@
       script when the source gives none; gemination is then not shown.
     </p>
     <p>
+      Word pronunciations are synthesized with Meta’s <a
+        href="https://huggingface.co/facebook/mms-tts-tir"
+        target="_blank"
+        rel="noopener">MMS-TTS Tigrinya</a
+      > voice (Pratap et al., 2023, <i>Scaling Speech Technology to 1,000+ Languages</i>) and are
+      licensed CC BY-NC 4.0, for non-commercial use only. The voice is synthetic and may mispronounce
+      words.
+    </p>
+    <p>
       Works offline once loaded. <a
         href="https://github.com/emanuelemessina/tigrinya-dict"
         target="_blank"

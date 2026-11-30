@@ -1,7 +1,9 @@
 <script lang="ts">
   import Fidel from '../components/Fidel.svelte';
+  import SpeakButton from '../components/SpeakButton.svelte';
   import { getEntry } from '../lib/search/client';
   import { remember } from '../lib/stores.svelte';
+  import { tts } from '../lib/tts/speak.svelte';
   import type { Entry } from '../lib/types';
 
   let { id }: { id: number } = $props();
@@ -48,6 +50,7 @@
     <article>
       <h1><Fidel text={entry.t} /></h1>
       <p class="pron">
+        <SpeakButton text={entry.t} />
         <span class="rom">{entry.r}</span>
         <span class="ipa">/{entry.a}/</span>
         {#if entry.p}<span class="pos">{entry.p}</span>{/if}
@@ -75,10 +78,13 @@
         </ul>
       {/if}
 
+      {#if tts.error}<p class="tts-error" role="alert">{tts.error}</p>{/if}
+
       <p class="credits">
         Sources: {entry.src.map((s) => SOURCE_NAMES[s] ?? s).join(', ')}.
         {#if !entry.src.includes('custom') && entry.a}Pronunciation may be generated automatically;
           gemination is not shown when the source does not mark it.{/if}
+        The audio is a synthetic voice and may mispronounce words.
       </p>
     </article>
   {:else if missing}
@@ -116,7 +122,7 @@
   .pron {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: 0.4rem 0.9rem;
     margin: 0.4rem 0 1rem;
   }
@@ -174,6 +180,11 @@
     margin-top: 0.2rem !important;
     color: var(--muted);
     font-size: 0.75rem;
+  }
+  .tts-error {
+    margin-top: 1rem;
+    color: #b91c1c;
+    font-size: 0.9rem;
   }
   .credits,
   .missing {

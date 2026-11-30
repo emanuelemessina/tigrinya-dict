@@ -25,6 +25,14 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         maximumFileSizeToCacheInBytes: 30 * 1024 * 1024,
+        // Word audio clips are cached as they are played (~21 MB in all).
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/audio\/[0-9a-f]+\.mp3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: 'word-audio', expiration: { maxEntries: 10000 } },
+          },
+        ],
       },
     }),
   ],

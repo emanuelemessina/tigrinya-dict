@@ -44,8 +44,20 @@ Manual entries and corrections can go in `data/custom.json`, as a list of `{t, p
 
 When the source gives no romanization or IPA, the app generates them from the script, with a heuristic for the epenthetic vowel ɨ. Gemination is not written in Ge’ez, so it appears only when the source marks it.
 
+### Word audio
+
+Every headword has a pre-rendered MP3 clip in `public/audio/` (about 3 KB each, 21 MB in all), synthesized with Meta’s [MMS-TTS Tigrinya](https://huggingface.co/facebook/mms-tts-tir) voice. Clips are named by the first 16 hex digits of the SHA-256 of the headword. The app fetches a clip when its speaker button is pressed, and the service worker keeps it for offline use. After rebuilding the dictionary, render clips for new headwords (needs Python with `torch transformers onnx onnxruntime soundfile uroman huggingface_hub`):
+
+```sh
+python -X utf8 tools/export_tts.py export --out <model dir>            # once: exports the voice to ONNX
+python -X utf8 tools/export_tts.py render --out <model dir> --wavs <wav dir>  # only words without a WAV
+python -X utf8 tools/export_tts.py clips --wavs <wav dir>              # encodes MP3s, removes stale ones
+```
+
 ## License
 
 The code is MIT-licensed. The dictionary data is CC BY-SA 4.0.
+
+The word audio in `public/audio/` is generated with Meta’s MMS-TTS model and is CC BY-NC 4.0 (non-commercial use only). Cite: Pratap et al. (2023), *Scaling Speech Technology to 1,000+ Languages*.
 
 PanLex data is used under the CC0 dedication of its 2024 snapshot. Later PanLex releases are CC BY-NC-SA. Cite: Kamholz, Pool & Colowick (2014), *PanLex: Building a Resource for Panlingual Lexical Translation*, LREC.
