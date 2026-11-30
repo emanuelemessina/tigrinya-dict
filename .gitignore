@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dev-dist/
+data/raw/
+*.log
+__pycache__/
+test-results/
+playwright-report/

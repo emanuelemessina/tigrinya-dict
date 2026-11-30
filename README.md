@@ -1,0 +1,47 @@
+# Tigrinya–English Dictionary
+
+An offline-capable Tigrinya–English dictionary that installs as a PWA, published on GitHub Pages:
+<https://emanuelemessina.github.io/tigrinya-dict/>
+
+- Search in Ge’ez script, romanized Tigrinya, or English. The button next to the search bar switches between **EN** and **TI** (romanized Tigrinya). Ge’ez input is detected automatically.
+- Each Ge’ez letter in a headword is colored by its **number of legs** (the hue) and its **vowel order** (the shade). The legend and an off switch are on the About page.
+- An entry page shows the headword, its romanization, IPA, English senses, and example sentences with their translations.
+
+## Development
+
+```sh
+npm install
+npm run dev        # http://localhost:5173/tigrinya-dict/
+npm test           # unit tests (Vitest)
+npm run check      # type check (svelte-check)
+npx playwright test  # end-to-end smoke tests (builds and previews the app)
+```
+
+## Data
+
+`public/data/dict.json` is generated and committed. To rebuild it:
+
+```sh
+python tools/fetch.py   # downloads raw sources into data/raw/ (gitignored)
+python tools/build.py   # merges them into public/data/dict.json and meta.json
+```
+
+| Source | License | Used for |
+|---|---|---|
+| [Wiktionary](https://en.wiktionary.org/) via [kaikki.org](https://kaikki.org/) | CC BY-SA 4.0 | Headwords, senses, romanizations (Tigrinya entries, plus Tigrinya translations listed in English entries) |
+| [Tatoeba](https://tatoeba.org/) | CC BY 2.0 FR | Example sentences |
+| [TICO-19](https://tico-19.github.io/) | CC0 | Example sentences |
+| [NLLB](https://opus.nlpl.eu/NLLB/corpus/version/NLLB) via OPUS | ODC-BY | Example sentences, filtered to those whose translation contains one of the entry's glosses |
+
+Manual entries and corrections can go in `data/custom.json`, as a list of `{t, p, rom, ipa, s: [{e: [...], n}], x: [[ti, en]]}`.
+
+### Script tables
+
+- `src/lib/fidel/syllables.json` maps every Ethiopic syllable to its consonant, vowel order, and labialization. It is generated from Unicode character names by `tools/gen_fidel_table.py`.
+- `src/lib/fidel/consonants.json` gives each consonant its romanization, IPA, leg count, and search folding (for example ሠ→ሰ). Edit leg counts here.
+
+When the source gives no romanization or IPA, the app generates them from the script, with a heuristic for the epenthetic vowel ɨ. Gemination is not written in Ge’ez, so it appears only when the source marks it.
+
+## License
+
+The code is MIT-licensed. The dictionary data is CC BY-SA 4.0.

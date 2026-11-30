@@ -1,0 +1,82 @@
+:root {
+  --bg: #ffffff;
+  --page: #f3f4f6;
+  --fg: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bar: #f9fafb;
+  --chip: #eef0f3;
+  --hover: #f3f4f6;
+  --accent: #2563eb;
+  --on-accent: #ffffff;
+
+  /* Ge'ez coloring: hue by leg count, lightness by vowel order (OKLCH). */
+  --c: 0.16;
+  --h0: 305; /* no legs: purple */
+  --h1: 250; /* 1 leg: blue */
+  --h2: 150; /* 2 legs: green */
+  --h3: 35; /* 3 legs: orange-red */
+  --L1: 0.28;
+  --L2: 0.34;
+  --L3: 0.4;
+  --L4: 0.46;
+  --L5: 0.51;
+  --L6: 0.56;
+  --L7: 0.61;
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', sans-serif;
+  color: var(--fg);
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --page: #0b0c10;
+    --fg: #e5e7eb;
+    --muted: #9ca3af;
+    --line: #262a33;
+    --bar: #161921;
+    --chip: #222632;
+    --hover: #1b1f28;
+    --accent: #60a5fa;
+    --on-accent: #0b0c10;
+    --c: 0.14;
+    --L1: 0.95;
+    --L2: 0.89;
+    --L3: 0.83;
+    --L4: 0.78;
+    --L5: 0.73;
+    --L6: 0.68;
+    --L7: 0.63;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+[lang='ti'],
+.fidel {
+  font-family: 'Noto Sans Ethiopic', 'Abyssinica SIL', 'Nyala', 'Ebrima', sans-serif;
+}
+
+.fidel [data-l='0'] { --h: var(--h0); }
+.fidel [data-l='1'] { --h: var(--h1); }
+.fidel [data-l='2'] { --h: var(--h2); }
+.fidel [data-l='3'] { --h: var(--h3); }
+.fidel [data-o='1'] { --L: var(--L1); }
+.fidel [data-o='2'] { --L: var(--L2); }
+.fidel [data-o='3'] { --L: var(--L3); }
+.fidel [data-o='4'] { --L: var(--L4); }
+.fidel [data-o='5'] { --L: var(--L5); }
+.fidel [data-o='6'] { --L: var(--L6); }
+.fidel [data-o='7'] { --L: var(--L7); }
+.fidel [data-l] {
+  color: oklch(var(--L) var(--c) var(--h));
+}
+.nocolor .fidel [data-l] {
+  color: inherit;
+}

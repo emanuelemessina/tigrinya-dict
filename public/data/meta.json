@@ -1,0 +1,22 @@
+{
+ "entries": 1652,
+ "withExamples": 940,
+ "sources": {
+  "wikt": {
+   "name": "Wiktionary (CC BY-SA 4.0)",
+   "entries": 1652
+  },
+  "tatoeba": {
+   "name": "Tatoeba (CC BY 2.0 FR)",
+   "entries": 608
+  },
+  "tico": {
+   "name": "TICO-19 (CC0)",
+   "entries": 11
+  },
+  "nllb": {
+   "name": "NLLB via OPUS (ODC-BY)",
+   "entries": 562
+  }
+ }
+}

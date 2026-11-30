@@ -1,0 +1,246 @@
+{
+  "_doc": "Per-consonant data. geez = 1st-order letter (for reference only), rom = romanization, ipa = IPA, legs = visual leg count of the 1st-order glyph (0 = no legs), fold = consonant it is merged into for search.",
+  "H": {
+    "geez": "ሀ",
+    "legs": 0,
+    "rom": "h",
+    "ipa": "h"
+  },
+  "L": {
+    "geez": "ለ",
+    "legs": 2,
+    "rom": "l",
+    "ipa": "l"
+  },
+  "HH": {
+    "geez": "ሐ",
+    "legs": 3,
+    "rom": "ḥ",
+    "ipa": "ħ"
+  },
+  "M": {
+    "geez": "መ",
+    "legs": 0,
+    "rom": "m",
+    "ipa": "m"
+  },
+  "SZ": {
+    "geez": "ሠ",
+    "legs": 0,
+    "rom": "s",
+    "ipa": "s",
+    "fold": "S"
+  },
+  "R": {
+    "geez": "ረ",
+    "legs": 0,
+    "rom": "r",
+    "ipa": "r"
+  },
+  "S": {
+    "geez": "ሰ",
+    "legs": 2,
+    "rom": "s",
+    "ipa": "s"
+  },
+  "SH": {
+    "geez": "ሸ",
+    "legs": 2,
+    "rom": "sh",
+    "ipa": "ʃ"
+  },
+  "Q": {
+    "geez": "ቀ",
+    "legs": 1,
+    "rom": "q",
+    "ipa": "kʼ"
+  },
+  "QH": {
+    "geez": "ቐ",
+    "legs": 1,
+    "rom": "q̱",
+    "ipa": "xʼ"
+  },
+  "B": {
+    "geez": "በ",
+    "legs": 2,
+    "rom": "b",
+    "ipa": "b"
+  },
+  "V": {
+    "geez": "ቨ",
+    "legs": 2,
+    "rom": "v",
+    "ipa": "v"
+  },
+  "T": {
+    "geez": "ተ",
+    "legs": 1,
+    "rom": "t",
+    "ipa": "t"
+  },
+  "C": {
+    "geez": "ቸ",
+    "legs": 1,
+    "rom": "ch",
+    "ipa": "tʃ"
+  },
+  "X": {
+    "geez": "ኀ",
+    "legs": 1,
+    "rom": "ḥ",
+    "ipa": "ħ",
+    "fold": "HH"
+  },
+  "N": {
+    "geez": "ነ",
+    "legs": 1,
+    "rom": "n",
+    "ipa": "n"
+  },
+  "NY": {
+    "geez": "ኘ",
+    "legs": 1,
+    "rom": "ñ",
+    "ipa": "ɲ"
+  },
+  "GLOTTAL": {
+    "geez": "አ",
+    "legs": 2,
+    "rom": "'",
+    "ipa": "ʔ"
+  },
+  "K": {
+    "geez": "ከ",
+    "legs": 2,
+    "rom": "k",
+    "ipa": "k"
+  },
+  "KX": {
+    "geez": "ኸ",
+    "legs": 2,
+    "rom": "kh",
+    "ipa": "x"
+  },
+  "W": {
+    "geez": "ወ",
+    "legs": 0,
+    "rom": "w",
+    "ipa": "w"
+  },
+  "PHARYNGEAL": {
+    "geez": "ዐ",
+    "legs": 0,
+    "rom": "ʿ",
+    "ipa": "ʕ"
+  },
+  "Z": {
+    "geez": "ዘ",
+    "legs": 2,
+    "rom": "z",
+    "ipa": "z"
+  },
+  "ZH": {
+    "geez": "ዠ",
+    "legs": 2,
+    "rom": "zh",
+    "ipa": "ʒ"
+  },
+  "Y": {
+    "geez": "የ",
+    "legs": 1,
+    "rom": "y",
+    "ipa": "j"
+  },
+  "D": {
+    "geez": "ደ",
+    "legs": 2,
+    "rom": "d",
+    "ipa": "d"
+  },
+  "DD": {
+    "geez": "ዸ",
+    "legs": 2,
+    "rom": "d",
+    "ipa": "ɗ"
+  },
+  "J": {
+    "geez": "ጀ",
+    "legs": 2,
+    "rom": "j",
+    "ipa": "dʒ"
+  },
+  "G": {
+    "geez": "ገ",
+    "legs": 1,
+    "rom": "g",
+    "ipa": "ɡ"
+  },
+  "GG": {
+    "geez": "ጘ",
+    "legs": 1,
+    "rom": "ng",
+    "ipa": "ŋ"
+  },
+  "TH": {
+    "geez": "ጠ",
+    "legs": 3,
+    "rom": "t'",
+    "ipa": "tʼ"
+  },
+  "CH": {
+    "geez": "ጨ",
+    "legs": 3,
+    "rom": "ch'",
+    "ipa": "tʃʼ"
+  },
+  "PH": {
+    "geez": "ጰ",
+    "legs": 2,
+    "rom": "p'",
+    "ipa": "pʼ"
+  },
+  "TS": {
+    "geez": "ጸ",
+    "legs": 2,
+    "rom": "ts'",
+    "ipa": "tsʼ"
+  },
+  "TZ": {
+    "geez": "ፀ",
+    "legs": 0,
+    "rom": "ts'",
+    "ipa": "tsʼ",
+    "fold": "TS"
+  },
+  "F": {
+    "geez": "ፈ",
+    "legs": 0,
+    "rom": "f",
+    "ipa": "f"
+  },
+  "P": {
+    "geez": "ፐ",
+    "legs": 1,
+    "rom": "p",
+    "ipa": "p"
+  },
+  "RY": {
+    "geez": "ፘ",
+    "legs": 0,
+    "rom": "ry",
+    "ipa": "rʲ"
+  },
+  "MY": {
+    "geez": "ፙ",
+    "legs": 0,
+    "rom": "my",
+    "ipa": "mʲ"
+  },
+  "FY": {
+    "geez": "ፚ",
+    "legs": 0,
+    "rom": "fy",
+    "ipa": "fʲ"
+  }
+}
