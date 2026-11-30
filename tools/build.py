@@ -28,6 +28,8 @@ POS = {"noun": "n.", "verb": "v.", "adj": "adj.", "adv": "adv.", "pron": "pron."
 MAX_EXAMPLES = 3
 SOURCES = {
     "wikt": "Wiktionary (CC BY-SA 4.0)",
+    "gatitos": "GATITOS, Google SMOL (CC BY 4.0)",
+    "panlex": "PanLex 2024 snapshot (CC0)",
     "tatoeba": "Tatoeba (CC BY 2.0 FR)",
     "tico": "TICO-19 (CC0)",
     "nllb": "NLLB via OPUS (ODC-BY)",
@@ -131,6 +133,55 @@ def load_kaikki_en(d: Dictionary) -> None:
                 if note and note.lower() == e["word"].lower():
                     note = None
                 entry.add_sense([e["word"]], note)
+
+
+def dedupe(words) -> list[str]:
+    seen, out = set(), []
+    for w in words:
+        w = w.strip()
+        if w and w.lower() not in seen:
+            seen.add(w.lower())
+            out.append(w)
+    return out
+
+
+def load_gatitos(d: Dictionary) -> None:
+    """GATITOS (Google SMOL): curated Tigrinya→English and English→Tigrinya word lists."""
+    path = RAW / "gatitos-ti_en.jsonl"
+    if path.exists():
+        for line in path.open(encoding="utf-8"):
+            e = json.loads(line)
+            if valid_headword(e["src"].replace(" ", "")):
+                entry = d.get(e["src"], None)
+                entry.src.add("gatitos")
+                entry.add_sense(dedupe(e["trgs"]))
+    path = RAW / "gatitos-en_ti.jsonl"
+    if path.exists():
+        for line in path.open(encoding="utf-8"):
+            e = json.loads(line)
+            for t in e["trgs"]:
+                if valid_headword(t.replace(" ", "")):
+                    entry = d.get(t, None)
+                    entry.src.add("gatitos")
+                    entry.add_sense([e["src"].strip()])
+
+
+def load_panlex(d: Dictionary) -> None:
+    """PanLex (CC0): bare translation pairs, lowest priority, so they are added last."""
+    import csv
+
+    path = RAW / "panlex-tir-eng.tsv"
+    if not path.exists():
+        return
+    by_tir: dict[str, list[str]] = defaultdict(list)
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            if r["tir_var"] == "tir-000" and r["eng_var"] == "eng-000" and valid_headword(r["tir"].replace(" ", "")):
+                by_tir[r["tir"]].append(r["eng"])
+    for t, glosses in by_tir.items():
+        entry = d.get(t, None)
+        entry.src.add("panlex")
+        entry.add_sense(dedupe(glosses)[:6])
 
 
 def load_custom(d: Dictionary) -> None:
@@ -240,6 +291,8 @@ def main() -> None:
     d = Dictionary()
     load_kaikki_tir(d)
     load_kaikki_en(d)
+    load_gatitos(d)
+    load_panlex(d)
     load_custom(d)
     for entry in d.entries.values():
         # shortest examples first: they read best on a phone

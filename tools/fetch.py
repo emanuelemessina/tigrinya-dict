@@ -1,7 +1,7 @@
 """Download raw source data into data/raw/ (gitignored).
 
 Usage: python tools/fetch.py [source ...]
-Sources: kaikki-tir, kaikki-en, tatoeba, opus  (default: all)
+Sources: kaikki-tir, kaikki-en, gatitos, panlex, tatoeba, opus  (default: all)
 
 kaikki-en streams the full English Wiktionary extract (~3.4 GB) and keeps only
 entries that have Tigrinya translations, so nothing large is stored on disk.
@@ -78,8 +78,72 @@ def fetch_opus() -> None:
                 (RAW / f"opus-{name}{pathlib.Path(member).suffix}").write_bytes(z.read(member))
 
 
-SOURCES = {"kaikki-tir": fetch_kaikki_tir, "kaikki-en": fetch_kaikki_en,
-           "tatoeba": fetch_tatoeba, "opus": fetch_opus}
+GATITOS = "https://huggingface.co/datasets/google/smol/resolve/main/gatitos/{pair}.jsonl"
+PANLEX_TIR = "https://huggingface.co/datasets/cointegrated/panlex-meanings/resolve/main/data/tir.tsv"
+HF_FILTER = "https://datasets-server.huggingface.co/filter?"
+
+
+def fetch_gatitos() -> None:
+    # note: en_tig is Tigre, a different language
+    for pair in ("en_ti", "ti_en"):
+        (RAW / f"gatitos-{pair}.jsonl").write_bytes(get(GATITOS.format(pair=pair)))
+
+
+def fetch_panlex() -> None:
+    """PanLex CC0 snapshot (2024-03) via Hugging Face. The English side is ~800 MB,
+    so English expressions are looked up by meaning id through the datasets-server
+    filter API instead (about 10 minutes)."""
+    import csv
+    import time
+    import urllib.parse
+
+    tir = list(csv.DictReader(io.StringIO(get(PANLEX_TIR).decode("utf-8")), delimiter="\t",
+                              quoting=csv.QUOTE_NONE))
+    tir = [r for r in tir if r["langvar_uid"] == "tir-000"]  # Ge'ez script only
+    meanings = sorted({r["meaning"] for r in tir})
+    eng: dict[str, list[str]] = {}
+
+    def query(params: dict) -> dict:
+        url = HF_FILTER + urllib.parse.urlencode(params)
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                    d = json.load(r)
+                if "error" in d:
+                    raise RuntimeError(d["error"])
+                return d
+            except Exception as err:  # rate limits and transient 5xx
+                print("retry", attempt, str(err)[:100], flush=True)
+                time.sleep(5 * (attempt + 1))
+        raise SystemExit("PanLex: datasets-server keeps failing")
+
+    batch = 150
+    for i in range(0, len(meanings), batch):
+        where = " OR ".join(f'"meaning"={m}' for m in meanings[i:i + batch])
+        offset = 0
+        while True:
+            d = query({"dataset": "cointegrated/panlex-meanings", "config": "eng", "split": "train",
+                       "where": where, "offset": offset, "length": 100})
+            for row in (r["row"] for r in d["rows"]):
+                if row["langvar_uid"] == "eng-000":
+                    eng.setdefault(str(row["meaning"]), []).append(row["txt"])
+            offset += len(d["rows"])
+            if offset >= d["num_rows_total"] or not d["rows"]:
+                break
+            time.sleep(0.5)
+        print(f"panlex: {min(i + batch, len(meanings))}/{len(meanings)} meanings", flush=True)
+        time.sleep(0.5)
+
+    pairs = sorted({(r["txt"], e) for r in tir for e in eng.get(r["meaning"], [])})
+    with open(RAW / "panlex-tir-eng.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["tir", "eng", "tir_var", "eng_var"])
+        w.writerows((t, e, "tir-000", "eng-000") for t, e in pairs)
+    print("panlex:", len(pairs), "pairs")
+
+
+SOURCES = {"kaikki-tir": fetch_kaikki_tir, "kaikki-en": fetch_kaikki_en, "gatitos": fetch_gatitos,
+           "panlex": fetch_panlex, "tatoeba": fetch_tatoeba, "opus": fetch_opus}
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)

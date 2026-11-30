@@ -18,6 +18,8 @@
 
   const LINKS: Record<string, string> = {
     wikt: 'https://en.wiktionary.org/wiki/Category:Tigrinya_language',
+    gatitos: 'https://huggingface.co/datasets/google/smol',
+    panlex: 'https://panlex.org/',
     tatoeba: 'https://tatoeba.org/',
     tico: 'https://tico-19.github.io/',
     nllb: 'https://opus.nlpl.eu/NLLB/corpus/version/NLLB',
@@ -76,7 +78,7 @@
       </ul>
     {/if}
     <p>
-      The dictionary data is released under CC BY-SA 4.0. Example sentences from parallel corpora
+      The dictionary data is released under CC BY-SA 4.0. PanLex data: Kamholz, Pool & Colowick (2014), PanLex: Building a Resource for Panlingual Lexical Translation, LREC. Example sentences from parallel corpora
       are matched automatically and may be imprecise. Romanization and IPA are generated from the
       script when the source gives none; gemination is then not shown.
     </p>

@@ -25,6 +25,8 @@
 
   const SOURCE_NAMES: Record<string, string> = {
     wikt: 'Wiktionary',
+    gatitos: 'GATITOS',
+    panlex: 'PanLex',
     tatoeba: 'Tatoeba',
     tico: 'TICO-19',
     nllb: 'NLLB',

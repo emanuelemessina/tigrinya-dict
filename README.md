@@ -22,13 +22,15 @@ npx playwright test  # end-to-end smoke tests (builds and previews the app)
 `public/data/dict.json` is generated and committed. To rebuild it:
 
 ```sh
-python tools/fetch.py   # downloads raw sources into data/raw/ (gitignored)
+python tools/fetch.py   # downloads raw sources into data/raw/ (gitignored); the PanLex step takes ~10 min
 python tools/build.py   # merges them into public/data/dict.json and meta.json
 ```
 
 | Source | License | Used for |
 |---|---|---|
 | [Wiktionary](https://en.wiktionary.org/) via [kaikki.org](https://kaikki.org/) | CC BY-SA 4.0 | Headwords, senses, romanizations (Tigrinya entries, plus Tigrinya translations listed in English entries) |
+| [GATITOS](https://huggingface.co/datasets/google/smol) (Google SMOL) | CC BY 4.0 | Curated Tigrinya↔English word lists |
+| [PanLex](https://panlex.org/) 2024-03 snapshot via [Hugging Face](https://huggingface.co/datasets/cointegrated/panlex-meanings) | CC0 | Translation pairs (lowest priority, listed last) |
 | [Tatoeba](https://tatoeba.org/) | CC BY 2.0 FR | Example sentences |
 | [TICO-19](https://tico-19.github.io/) | CC0 | Example sentences |
 | [NLLB](https://opus.nlpl.eu/NLLB/corpus/version/NLLB) via OPUS | ODC-BY | Example sentences, filtered to those whose translation contains one of the entry's glosses |
@@ -45,3 +47,5 @@ When the source gives no romanization or IPA, the app generates them from the sc
 ## License
 
 The code is MIT-licensed. The dictionary data is CC BY-SA 4.0.
+
+PanLex data is used under the CC0 dedication of its 2024 snapshot. Later PanLex releases are CC BY-NC-SA. Cite: Kamholz, Pool & Colowick (2014), *PanLex: Building a Resource for Panlingual Lexical Translation*, LREC.

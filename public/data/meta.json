@@ -1,22 +1,30 @@
 {
- "entries": 1652,
- "withExamples": 940,
+ "entries": 7284,
+ "withExamples": 2875,
  "sources": {
   "wikt": {
    "name": "Wiktionary (CC BY-SA 4.0)",
    "entries": 1652
   },
+  "gatitos": {
+   "name": "GATITOS, Google SMOL (CC BY 4.0)",
+   "entries": 3170
+  },
+  "panlex": {
+   "name": "PanLex 2024 snapshot (CC0)",
+   "entries": 4291
+  },
   "tatoeba": {
    "name": "Tatoeba (CC BY 2.0 FR)",
-   "entries": 608
+   "entries": 1641
   },
   "tico": {
    "name": "TICO-19 (CC0)",
-   "entries": 11
+   "entries": 50
   },
   "nllb": {
    "name": "NLLB via OPUS (ODC-BY)",
-   "entries": 562
+   "entries": 1906
   }
  }
 }
